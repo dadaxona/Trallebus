@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <title>Ekoklaster GPS Monitoring</title>
+    <script type="text/javascript" src="https://id-gps.uz/wsdk/script/wialon.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+
+<style>
+    html, body {
+        height: 100%;
+        margin: 0;
+    }
+
+    body {
+        font-family: 'Segoe UI', sans-serif;
+        background: #eceff1;
+        display: flex;
+        justify-content: center;   /* gorizontal markaz */
+        align-items: center;       /* vertikal markaz */
+    }
+
+    .button {
+        background: linear-gradient(135deg, #2196F3, #1E88E5);
+        color: #fff;
+        border: none;
+        padding: 14px 32px;
+        font-size: 16px;
+        font-weight: 600;
+        border-radius: 30px;
+        cursor: pointer;
+        box-shadow: 0 8px 20px rgba(33, 150, 243, 0.3);
+        transition: all 0.3s ease;
+        outline: none;
+    }
+
+    .button:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 12px 25px rgba(33, 150, 243, 0.45);
+        background: linear-gradient(135deg, #1E88E5, #1565C0);
+    }
+
+    .button:active {
+        transform: translateY(0);
+        box-shadow: 0 6px 15px rgba(33, 150, 243, 0.3);
+    }
+</style>
+</head>
+<body>
+
+    <button class="button" onclick="login()">Tizimga kirish</button>
+
+    <script type="text/javascript">
+        async function login() {
+            try {
+                const proxy = "http://localhost:5000/login";
+                const response = await axios.post(proxy, {
+                    username: "Trolebus",
+                    password: "A112233a.",
+                });
+                if (response && response.data.statusCode === 200) {
+                    const { location } = response.data.items;
+                    const urlObj = new URL(location);
+                    const token = urlObj.searchParams.get("access_token");
+                    if (token) {
+                        sessionStorage.setItem('access_token', token)
+                        const respon = await axios.get(`http://localhost:5000/get_sid?token=${token}`);
+                        if (respon && respon.data.statusCode === 200) {
+                            const { sid } = respon.data;
+                            sessionStorage.setItem('sid', sid);
+                            window.location.href = '/dashboard'
+                        }
+                    }
+                } else {
+                    console.log(response.data.error);
+                }
+            } catch (error) {
+                console.error("Xatolik:", error);
+            }
+        }
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GPS Monitoring Dashboard</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    
+    <style>
+        :root {
+            --sidebar-width: 250px;
+            --navbar-height: 56px;
+        }
+        body { background: #f8f9fa; margin: 0; padding: 0; overflow: hidden; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        
+        /* Navbar */
+        .navbar { height: var(--navbar-height); z-index: 1030; }
+
+        /* Sidebar */
+        .sidebar {
+            width: var(--sidebar-width);
+            height: calc(100vh - var(--navbar-height));
+            position: fixed;
+            left: 0;
+            top: var(--navbar-height);
+            background: #212529;
+            color: white;
+            transition: all 0.3s ease;
+            z-index: 1020;
+        }
+        .sidebar .nav-link {
+            color: #adb5bd;
+            padding: 15px 20px;
+            border-bottom: 1px solid #343a40;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+        }
+        .sidebar .nav-link:hover, .sidebar .nav-link.active {
+            background: #343a40;
+            color: #ffc107;
+        }
+        .sidebar .nav-link i { margin-right: 12px; font-size: 1.2rem; }
+        .main-content {
+            margin-top: -5;
+            margin-left: var(--sidebar-width);
+            margin-top: var(--navbar-height);
+            height: calc(94vh - var(--navbar-height));
+            width: calc(99% - var(--sidebar-width));
+            background: #fff;
+        }
+
+        iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        @media (max-width: 768px) {
+            .sidebar { left: calc(-1 * var(--sidebar-width)); }
+            .sidebar.active { left: 0; }
+            .main-content { margin-left: 0; width: 100%; }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow">
+        <div class="container-fluid">
+            <button class="btn btn-dark d-md-none me-2" id="sidebarToggle">
+                <i class="bi bi-list"></i>
+            </button>
+            <a class="navbar-brand fw-bold" href="#" onclick="sendMp3()">
+                <i class="bi bi-bus-front-fill me-2 text-warning"></i> GPS-TRACKER
+            </a>
+            <div class="ms-auto d-flex align-items-center">
+                <span class="text-light me-3 d-none d-sm-inline">Admin</span>
+                <button class="btn btn-outline-danger btn-sm" onclick="logout()">
+                    <i class="bi bi-box-arrow-right"></i> Chiqish
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="sidebar shadow" id="sidebar">
+        <ul class="nav flex-column">
+            <li class="nav-item">
+                <a class="nav-link active" onclick="showSection('map')">
+                    <i class="bi bi-map"></i> Karta (Map)
+                </a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" onclick="showSection('drivers')">
+                    <i class="bi bi-person-badge"></i> Shofyorlar
+                </a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" onclick="showSection('trolleys')">
+                    <i class="bi bi-bus-front"></i> Trolleybuslar
+                </a>
+            </li>
+        </ul>
+    </div>
+
+    <div class="main-content">
+        <div id="page-display" class="h-100">
+        </div>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    <script>
+
+        async function sendMp3() {
+            await axios.post('http://localhost:5000/sendMp3');
+        }
+
+        const mainPage = [
+            {
+                'id': 'map',
+                'link': `<iframe src="page/karta.html"></iframe>`
+            },
+            {
+                'id': 'drivers',
+                'link': `<iframe src="page/shafyor.html"></iframe>`
+            },
+            {
+                'id': 'trolleys',
+                'link': `<iframe src="page/trallebus.html"></iframe>`
+            }
+        ];
+
+        function showSection(pageId) {
+            localStorage.setItem('page', pageId)
+            const section = mainPage.find(e => e.id === pageId);
+            if (section) {
+                $('#page-display').html(section.link);
+            }
+
+            if (window.event && window.event.currentTarget) {
+                $('.nav-link').removeClass('active');
+                $(window.event.currentTarget).addClass('active');
+            } else {
+                $('.nav-link').removeClass('active');
+                $(`.nav-link[onclick="showSection('${pageId}')"]`).addClass('active');
+            }
+
+            if ($(window).width() < 768) {
+                $('#sidebar').removeClass('active');
+            }
+        }
+        $('#sidebarToggle').click(function() {
+            $('#sidebar').toggleClass('active');
+        });
+
+        function logout() {
+            sessionStorage.removeItem('sid');
+            window.location.href = "/"; 
+        }
+
+        $(document).ready(function() {
+            const pages = localStorage.getItem('page')
+            !pages ? showSection('map') : showSection(pages)
+        });
+    </script>
+</body>
+</html>
