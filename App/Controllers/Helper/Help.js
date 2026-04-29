@@ -7,9 +7,18 @@ class Help
 {
     static datatime () {
         const todayData = new Date();
-        const today = todayData.toISOString("uz-UZ", { timeZone: "Asia/Tashkent" }).split('T')[0];
-        const times = todayData.toLocaleTimeString("uz-UZ", { timeZone: "Asia/Tashkent", hour12: false });
-        return {today, times}
+        const formatter = new Intl.DateTimeFormat("en-CA", {
+            timeZone: "Asia/Tashkent",
+            year: "numeric",
+            month: "2-digit",
+            day: "2-digit"
+        });
+        const today = formatter.format(todayData);
+        const times = todayData.toLocaleTimeString("uz-UZ", {
+            timeZone: "Asia/Tashkent",
+            hour12: false
+        });
+        return { today, times };
     }
     static async getAndProcess(ip) {        
         const USER = "admin";

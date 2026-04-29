@@ -255,6 +255,8 @@
             const items = res.data.items || [];
             tracks = res.data.items || [];
             let rows = '';
+            console.log(items);
+            
             items.forEach(b => {                 
                 const driverName = b.Driver ? `${b.Driver.lastname} ${b.Driver.name}` : '<span class="text-danger">Biriktirilmagan</span>';
                 rows += `
@@ -327,7 +329,7 @@
                 busModal.hide();
                 fetchBuses();
             }
-        } catch (e) { alert("Xatolik!"); }
+        } catch (e) { console.log("Xatolik!"); }
     }
 
     // 4. O'CHIRISH
@@ -336,7 +338,7 @@
         try {
             const res = await axios.delete(`${API_BUS}/${id}`);
             if(res.data.statusCode === 200) fetchBuses();
-        } catch (e) { alert("Xatolik!"); }
+        } catch (e) { console.log("Xatolik!"); }
     }
 
     setInterval(() => {

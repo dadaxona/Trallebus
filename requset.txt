@@ -1,0 +1,42 @@
+Request URL
+http://192.168.1.201/SetSmartPassLineCountConfig
+Request Method
+POST
+Status Code
+200 OK
+Remote Address
+192.168.1.201:80
+Referrer Policy
+strict-origin-when-cross-origin
+HTTP/1.1 200 OK
+Server: Internal Server
+Content-Type: application/xml; charset=utf-8
+Content-Length: 180
+X-Content-Type-Options: nosniff
+X-Frame-Options: SAMEORIGIN
+X-XSS-Protection: 1; mode=block
+Set-Cookie: Secure; HttpOnly
+strict-transport-security: max-age=31536000
+Connection: close
+
+POST /SetSmartPassLineCountConfig HTTP/1.1
+Accept: */*
+Accept-Encoding: gzip, deflate
+Accept-Language: en-US,en;q=0.9,uz;q=0.8
+Connection: keep-alive
+Content-Length: 339
+Content-Type: text/plain;charset=UTF-8
+Cookie: Secure
+DNT: 1
+Host: 192.168.1.201
+Origin: http://192.168.1.201
+Referer: http://192.168.1.201/
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36
+
+
+payload
+<?xml version="1.0" encoding="UTF-8"?><config version="1.7" xmlns="http://www.ipc.com/ver10"><passlinecount><forceReset type="boolean">true</forceReset></passlinecount></config><token type="string"><![CDATA[87E4CA21-833D-B541-8B8F-6E38EB5FC5FF]]></token><sessionId type="string"><![CDATA[BE78B13A-5911-014A-A1DB-FBC862222B41]]></sessionId>
+
+response
+<?xml version="1.0" encoding="UTF-8"?>
+<config version="1.7" xmlns="http://www.ipc.com/ver10" status="success" errorCode="200" errorDesc="" reboot="false" IssameOldPwd="false"/>

@@ -86,12 +86,21 @@ const syncPortForwarding = async (BASE_URL) => {
 }
 
 // module.exports = {syncPortForwarding}
-syncPortForwarding('http://46.8.73.48')
-syncPortForwarding('http://46.8.73.77')
-syncPortForwarding('http://46.8.73.50')
-syncPortForwarding('http://46.8.73.9')
-syncPortForwarding('http://46.8.73.43')
-syncPortForwarding('http://46.8.73.42')
-syncPortForwarding('http://46.8.73.95')
-syncPortForwarding('http://46.8.73.23')
+syncPortForwarding('http://176.96.254.108')
 syncPortForwarding('http://46.8.73.94')
+syncPortForwarding('http://176.96.254.215')
+syncPortForwarding('http://176.96.254.91')
+syncPortForwarding('http://176.96.254.93')
+syncPortForwarding('http://176.96.254.204')
+
+
+// 700100360    10.227.207.97 //
+// 700110113    10.227.207.98 //
+// 700120113    10.227.207.99 //
+// 700130112    10.227.207.100 //
+// 700140113    10.227.207.101 //
+// 700150112    10.227.207.102 //
+// 700160115    10.227.207.103 //
+// 700170113    10.227.207.104 //
+// 700180112    10.227.207.105 //
+// 700190113    10.227.207.106 //
